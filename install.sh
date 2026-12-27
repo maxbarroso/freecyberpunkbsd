@@ -76,7 +76,7 @@ yazi kew mpv vlc neovim firefox swayimg
 grim slurp wl-clipboard cliphist
 tela-icon-theme papirus-icon-theme catppuccin-cursor-theme
 orbitron nerd-fonts-jetbrainsmono noto-emoji
-curl jq git fastfetch
+curl jq git fastfetch python3
 "
 # Opcionais: tenta, sem drama se nao existirem no repo.
 OPTIONAL="swayosd pipewire wireplumber xdg-desktop-portal-hyprland brightnessctl pamixer playerctl thunar"
@@ -150,8 +150,16 @@ copy "$SRC/gtk-3.0/settings.ini"     "$CFG/gtk-3.0/settings.ini"
 copy "$SRC/gtk-3.0/gtk.css"          "$CFG/gtk-3.0/gtk.css"
 copy "$SRC/gtk-4.0/settings.ini"     "$CFG/gtk-4.0/settings.ini"
 copy "$SRC/gtk-4.0/gtk.css"          "$CFG/gtk-4.0/gtk.css"
-copy "$SRC/wallpaper/nightcity-clean-1920x1080.jpg" \
-     "$HOME/Pictures/wallpapers/nightcity-clean-1920x1080.jpg"
+run mkdir -p "$HOME/Pictures/wallpapers"
+if [ -f "$SRC/wallpaper/nightcity-clean-1920x1080.jpg" ]; then
+  copy "$SRC/wallpaper/nightcity-clean-1920x1080.jpg" \
+       "$HOME/Pictures/wallpapers/nightcity-clean-1920x1080.png"
+else
+  # wallpaper nao vai no git (binario): gera na maquina
+  run python3 "$SRC/scripts/gerar-wallpaper.py" \
+      "$HOME/Pictures/wallpapers/nightcity-clean-1920x1080.png" \
+    || warn "nao gerou o wallpaper"
+fi
 copy "$SRC/scripts/screenshot.sh"    "$HOME/.local/bin/screenshot.sh"
 copy "$SRC/scripts/lockscreen-widgets.sh" "$HOME/.local/bin/lockscreen-widgets.sh"
 run chmod +x "$HOME/.local/bin/screenshot.sh" "$HOME/.local/bin/lockscreen-widgets.sh"
