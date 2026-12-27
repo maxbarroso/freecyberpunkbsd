@@ -161,8 +161,9 @@ else
     || warn "nao gerou o wallpaper"
 fi
 copy "$SRC/scripts/screenshot.sh"    "$HOME/.local/bin/screenshot.sh"
+copy "$SRC/scripts/autostart.sh"     "$HOME/.local/bin/autostart.sh"
 copy "$SRC/scripts/lockscreen-widgets.sh" "$HOME/.local/bin/lockscreen-widgets.sh"
-run chmod +x "$HOME/.local/bin/screenshot.sh" "$HOME/.local/bin/lockscreen-widgets.sh"
+run chmod +x "$HOME/.local/bin/screenshot.sh" "$HOME/.local/bin/lockscreen-widgets.sh" "$HOME/.local/bin/autostart.sh"
 
 # Firefox: userChrome vai no perfil (precisa do perfil ja criado)
 FFPROFILE=$(ls -d "$HOME"/.mozilla/firefox/*.default* 2>/dev/null | head -1 || true)
