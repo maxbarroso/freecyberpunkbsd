@@ -1,0 +1,4 @@
+window { background: rgba(10,10,15,0.88); border: 2px solid #fcee0a; border-radius: 0; }
+progressbar trough { background: #15151f; }
+progressbar progress { background: #00f0ff; }
+label, image { color: #e6e6e6; }

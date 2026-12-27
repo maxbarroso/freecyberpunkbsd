@@ -1,0 +1,44 @@
+/* swaync — tema Cyberpunk clean v0.1 (rascunho, nao instalar ainda) */
+
+* {
+  font-family: "Rajdhani", "JetBrains Mono", monospace;
+  color: #e6e6e6;
+}
+
+.control-center {
+  background: rgba(10, 10, 15, 0.88);
+  border: 2px solid #fcee0a;
+  border-radius: 0;
+  padding: 14px;
+}
+
+.control-center .notification-row .notification-background,
+.floating-notifications .notification-row .notification-background {
+  background: rgba(21, 21, 31, 0.92);
+  border: 1px solid #00f0ff;
+  border-radius: 0;
+  margin: 6px 0;
+  padding: 10px;
+}
+
+.notification-content .summary { color: #fcee0a; font-weight: bold; }
+.notification-content .body { color: #e6e6e6; }
+.notification-content .time { color: #8a8fa3; }
+
+.widget-title > label { color: #fcee0a; font-size: 1.2rem; }
+.widget-title > button {
+  background: #15151f; border: 1px solid #ff003c; border-radius: 0;
+}
+.widget-dnd > switch { background: #15151f; border: 1px solid #00f0ff; }
+.widget-dnd > switch:checked { background: #fcee0a; }
+
+.widget-buttons-grid > flowbox > flowboxchild > button {
+  background: #15151f; border: 1px solid #00f0ff; border-radius: 0;
+  margin: 4px; padding: 10px;
+}
+.widget-buttons-grid > flowbox > flowboxchild > button.toggle:checked {
+  background: #fcee0a; color: #0a0a0f;
+}
+
+scale trough { background: #15151f; border-radius: 0; }
+scale trough highlight { background: #fcee0a; border-radius: 0; }

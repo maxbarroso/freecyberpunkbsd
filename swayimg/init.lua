@@ -1,0 +1,7 @@
+-- swayimg — tema Cyberpunk clean v0.1 (rascunho)
+swayimg.text.set_font("Rajdhani")
+swayimg.text.set_size(16)
+swayimg.text.set_foreground(0xfffcee0a)
+swayimg.text.set_background(0xd90a0a0f)
+swayimg.viewer.set_default_scale("fit")
+swayimg.gallery.set_thumb_size(220)

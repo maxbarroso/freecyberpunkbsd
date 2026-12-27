@@ -1,0 +1,50 @@
+/* Cyberpunk HUD — Waybar v0.1 (rascunho)
+   Cantos cortados simulados com gradientes em angulo (GTK CSS nao tem clip-path).
+   Requer a layer_rule de blur do cyberpunk-theme.lua pra transparencia funcionar. */
+
+* {
+    font-family: "Rajdhani", "Share Tech Mono", monospace;
+    font-size: 14px;
+    border: none;
+    border-radius: 0;
+}
+
+window#waybar {
+    background: rgba(10, 10, 15, 0.72);
+    color: #e6e6e6;
+    border-bottom: 2px solid #fcee0a;
+}
+
+#workspaces button {
+    padding: 0 12px;
+    color: #8a8fa3;
+    background: transparent;
+}
+
+#workspaces button.active {
+    color: #0a0a0f;
+    /* bloco amarelo com o canto inferior direito cortado */
+    background: linear-gradient(135deg, #fcee0a 0%, #fcee0a calc(100% - 10px), transparent calc(100% - 10px));
+    font-weight: bold;
+}
+
+#workspaces button:hover {
+    color: #00f0ff;
+    background: rgba(0, 240, 255, 0.12);
+}
+
+#window, #clock, #cpu, #memory, #network, #pulseaudio, #battery, #tray {
+    padding: 0 12px;
+    margin: 4px 2px;
+    background: linear-gradient(135deg, rgba(26, 30, 42, 0.85) 0%, rgba(26, 30, 42, 0.85) calc(100% - 8px), transparent calc(100% - 8px));
+    border-left: 2px solid rgba(0, 240, 255, 0.55);
+}
+
+#clock {
+    color: #fcee0a;
+    font-weight: bold;
+    border-left-color: #fcee0a;
+}
+
+#battery.warning { color: #fcee0a; }
+#battery.critical, #network.disconnected { color: #ff003c; }

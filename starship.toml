@@ -1,0 +1,16 @@
+format = "[╱](bold #fcee0a) $directory$git_branch$git_status$cmd_duration$time\n[❯](bold #00f0ff) "
+[directory]
+style = "bold #fcee0a"
+truncation_length = 3
+[git_branch]
+style = "bold #00f0ff"
+symbol = " "
+[git_status]
+style = "bold #ff003c"
+[cmd_duration]
+style = "#8a8fa3"
+min_time = 2000
+[time]
+disabled = false
+style = "#8a8fa3"
+format = "[$time]($style)"

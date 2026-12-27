@@ -1,0 +1,62 @@
+# Yazi — tema Cyberpunk clean v0.1 (rascunho, nao instalar ainda)
+# Paleta do projeto: fundo #0a0a0f, amarelo #fcee0a, ciano #00f0ff,
+# magenta #ff003c. Sem fundo proprio: o terminal transparente manda.
+
+[mgr]
+cwd = { fg = "#00f0ff", bold = true }
+hovered = { fg = "#0a0a0f", bg = "#fcee0a", bold = true }
+preview_hovered = { underline = true }
+find_keyword = { fg = "#0a0a0f", bg = "#00f0ff", bold = true }
+find_position = { fg = "#fcee0a", bold = true }
+marker_copied = { fg = "#00f0ff", bg = "#00f0ff" }
+marker_cut = { fg = "#ff003c", bg = "#ff003c" }
+marker_selected = { fg = "#fcee0a", bg = "#fcee0a" }
+border_symbol = "│"
+border_style = { fg = "#2a2f3a" }
+
+[tabs]
+active = { fg = "#0a0a0f", bg = "#fcee0a", bold = true }
+inactive = { fg = "#8a8fa3", bg = "#141824" }
+
+[mode]
+normal_main = { fg = "#0a0a0f", bg = "#fcee0a", bold = true }
+normal_alt = { fg = "#fcee0a", bg = "#141824" }
+select_main = { fg = "#0a0a0f", bg = "#00f0ff", bold = true }
+select_alt = { fg = "#00f0ff", bg = "#141824" }
+unset_main = { fg = "#0a0a0f", bg = "#ff003c", bold = true }
+unset_alt = { fg = "#ff003c", bg = "#141824" }
+
+[indicator]
+parent = { fg = "#8a8fa3" }
+current = { fg = "#0a0a0f", bg = "#fcee0a", bold = true }
+preview = { underline = true }
+
+[status]
+perm_type = { fg = "#00f0ff" }
+perm_read = { fg = "#fcee0a" }
+perm_write = { fg = "#ff003c" }
+perm_exec = { fg = "#00f0ff" }
+perm_sep = { fg = "#2a2f3a" }
+
+[input]
+border = { fg = "#fcee0a" }
+title = { fg = "#fcee0a" }
+
+[tasks]
+border = { fg = "#2a2f3a" }
+hovered = { fg = "#fcee0a", underline = true }
+
+[help]
+hovered = { fg = "#0a0a0f", bg = "#fcee0a", bold = true }
+footer = { fg = "#8a8fa3", bg = "#141824" }
+
+[filetype]
+rules = [
+    { url = "*/", fg = "#00f0ff", bold = true },
+    { mime = "image/*", fg = "#fcee0a" },
+    { mime = "video/*", fg = "#ff003c" },
+    { mime = "audio/*", fg = "#ff003c" },
+    { mime = "application/zip", fg = "#fcee0a" },
+    { mime = "application/x-tar", fg = "#fcee0a" },
+    { mime = "application/pdf", fg = "#e6e6e6", bold = true },
+]

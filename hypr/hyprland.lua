@@ -1,0 +1,33 @@
+-- Cyberpunk Clean — Hyprland 0.55+ (Lua) — ThinkPad E490
+require("cyberpunk-theme")
+hl.monitor({ output = "", mode = "preferred", position = "auto", scale = 1 })
+hl.env("XCURSOR_THEME", "catppuccin-mocha-yellow-cursors")
+hl.env("XCURSOR_SIZE", "24")
+hl.env("HYPRCURSOR_THEME", "catppuccin-mocha-yellow-cursors")
+hl.env("HYPRCURSOR_SIZE", "24")
+hl.config({ input = { kb_layout = "br", follow_mouse = 1,
+  touchpad = { natural_scroll = true, tap_to_click = true } } })
+hl.on("hyprland.start", function()
+  hl.exec_cmd("hyprpaper")
+  hl.exec_cmd("waybar")
+  hl.exec_cmd("swaync")
+  hl.exec_cmd("hypridle")
+  hl.exec_cmd("wl-paste --watch cliphist store")
+  hl.exec_cmd("swayosd-server")
+  hl.exec_cmd("test -f ~/.config/hypr/autolock && hyprlock")
+end)
+local M = "SUPER"
+hl.bind(M .. " + Return", hl.dsp.exec_cmd("kitty"))
+hl.bind(M .. " + D", hl.dsp.exec_cmd("wofi --show drun"))
+hl.bind(M .. " + E", hl.dsp.exec_cmd("kitty yazi"))
+hl.bind(M .. " + B", hl.dsp.exec_cmd("firefox"))
+hl.bind(M .. " + Q", hl.dsp.window.close())
+hl.bind(M .. " + F", hl.dsp.window.fullscreen())
+hl.bind(M .. " + V", hl.dsp.window.float({ action = "toggle" }))
+hl.bind(M .. " + L", hl.dsp.exec_cmd("hyprlock"))
+hl.bind(M .. " + N", hl.dsp.exec_cmd("swaync-client -t"))
+hl.bind("Print", hl.dsp.exec_cmd("~/.local/bin/screenshot.sh"))
+for i = 1, 9 do
+  hl.bind(M .. " + " .. i, hl.dsp.focus({ workspace = i }))
+  hl.bind(M .. " + SHIFT + " .. i, hl.dsp.window.move({ workspace = i }))
+end

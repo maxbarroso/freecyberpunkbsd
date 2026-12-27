@@ -1,0 +1,11 @@
+/* Camada Cyberpunk sobre tema GTK escuro (rascunho) */
+@define-color accent_color #fcee0a;
+@define-color accent_bg_color #fcee0a;
+@define-color accent_fg_color #0a0a0f;
+@define-color window_bg_color #0a0a0f;
+@define-color window_fg_color #e6e6e6;
+@define-color view_bg_color #101018;
+@define-color headerbar_bg_color #101018;
+* { border-radius: 0; font-family: "Rajdhani"; }
+button.suggested-action { background: #fcee0a; color: #0a0a0f; }
+selection { background: #fcee0a; color: #0a0a0f; }

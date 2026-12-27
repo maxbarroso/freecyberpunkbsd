@@ -1,0 +1,30 @@
+# mako — tema Cyberpunk clean v0.1 (rascunho, nao instalar ainda)
+
+font=Rajdhani 12
+background-color=#0a0a0fd9
+text-color=#e6e6e6
+border-color=#fcee0a
+border-size=2
+border-radius=0
+progress-color=over #00f0ff
+width=360
+height=120
+margin=12
+padding=12
+anchor=top-right
+default-timeout=6000
+max-visible=4
+group-by=app-name
+icons=1
+max-icon-size=40
+
+[urgency=low]
+border-color=#3a3f52
+default-timeout=4000
+
+[urgency=critical]
+border-color=#ff003c
+default-timeout=0
+
+[mode=do-not-disturb]
+invisible=1

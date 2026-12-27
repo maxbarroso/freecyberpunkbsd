@@ -1,0 +1,9 @@
+/* Cyberpunk Clean — Firefox (ativar toolkit.legacyUserProfileCustomizations.stylesheets) */
+:root { --cp-bg:#0a0a0f; --cp-yellow:#fcee0a; --cp-cyan:#00f0ff; }
+#navigator-toolbox { background: var(--cp-bg) !important; border-bottom: 2px solid var(--cp-yellow) !important; }
+.tabbrowser-tab .tab-background { border-radius: 0 !important; background: #101018 !important; }
+.tabbrowser-tab[selected] .tab-background { background: var(--cp-yellow) !important; }
+.tabbrowser-tab[selected] .tab-label { color: #0a0a0f !important; font-weight: bold; }
+#urlbar-background { background: #101018 !important; border: 1px solid var(--cp-cyan) !important; border-radius: 0 !important; }
+#urlbar[focused] #urlbar-background { border-color: var(--cp-yellow) !important; }
+* { font-family: Rajdhani, sans-serif !important; }
