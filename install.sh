@@ -82,6 +82,13 @@ curl jq git fastfetch
 OPTIONAL="swayosd pipewire wireplumber xdg-desktop-portal-hyprland brightnessctl pamixer playerctl thunar"
 
 if [ "$CONFIGS_ONLY" = 0 ]; then
+  # kitty e outros pacotes exigem suporte a Linux 64-bit no kernel
+  say "Ligando suporte a Linux, seatd, dbus e driver Intel"
+  run $SUDO sysrc linux_enable=YES seatd_enable=YES dbus_enable=YES
+  run $SUDO service linux start || warn "service linux start falhou"
+  run $SUDO sysrc kld_list+="i915kms"
+  run $SUDO pw groupmod video -m "$USER" || true
+  run $SUDO pw groupmod _seatd -m "$USER" || warn "grupo _seatd nao existe ainda"
   say "Instalando pacotes (pkg)"
   run $SUDO pkg update -f
   for p in $PACKAGES; do
@@ -118,8 +125,9 @@ copy() { # copy origem destino
   run cp -R "$1" "$2"
   info "$2"
 }
-copy "$SRC/hypr/hyprland.lua"        "$CFG/hypr/hyprland.lua"
-copy "$SRC/hypr/cyberpunk-theme.lua" "$CFG/hypr/cyberpunk-theme.lua"
+copy "$SRC/hypr/hyprland.conf"       "$CFG/hypr/hyprland.conf"
+# Lua falhou no FreeBSD 15.2/Hyprland 0.56.2: remove para nao competir
+run rm -f "$CFG/hypr/hyprland.lua"
 copy "$SRC/hypr/hyprlock.conf"       "$CFG/hypr/hyprlock.conf"
 copy "$SRC/hypr/hyprpaper.conf"      "$CFG/hypr/hyprpaper.conf"
 copy "$SRC/hypr/hypridle.conf"       "$CFG/hypr/hypridle.conf"
